@@ -7,15 +7,20 @@
 
 /* VARIABLES GLOBALES */
 :root {
-  --primary: #dbaa49;
-  --secondary: #aa6f0d;
-  --accent: #f3ee00;
+  --primary: #fcf8a9;
+  --secondary: #c6c49f;
+  --accent: #b9d8d1;
 
   --dark: #000000;
   --text: #2a2a2a;
 
-  --background: #fffaf3;
+  --background: #fdfcf1;
   --white: #ffffff;
+
+  --sage: #c6c49f;
+  --tea-green: #d9e3bc;
+  --ash-grey: #b9d8d1;
+  --grey: #858383;
 
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 
