@@ -1,0 +1,238 @@
+.pedidos-section {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(185, 216, 209, 0.28), transparent 30%),
+    var(--background);
+}
+
+.pedidos-container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.pedidos-label {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--tea-green);
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.pedidos-container h2 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  margin-bottom: 36px;
+}
+
+.pedidos-empty {
+  background: rgba(255,255,255,0.7);
+  border-radius: 28px;
+  padding: 40px;
+  border: 1px solid rgba(198,196,159,0.4);
+  box-shadow: var(--shadow);
+}
+
+.pedidos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.pedido-item {
+  background: rgba(255,255,255,0.75);
+  border-radius: 24px;
+  padding: 22px 26px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border: 1px solid rgba(198,196,159,0.35);
+  box-shadow: var(--shadow);
+
+  text-align: left;
+}
+
+.pedido-item h3 {
+  margin-bottom: 8px;
+}
+
+.pedido-item p {
+  color: var(--grey);
+}
+
+.pedido-price {
+  font-weight: 800;
+}
+
+.pedidos-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 28px;
+
+  padding: 18px 24px;
+  border-radius: 22px;
+
+  background: rgba(217,227,188,0.45);
+
+  font-size: 1.05rem;
+}
+
+.pedidos-whatsapp {
+  display: inline-block;
+
+  padding: 16px 28px;
+  border-radius: 999px;
+
+  background: #25D366;
+  color: white;
+
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: var(--transition);
+}
+
+.pedidos-whatsapp:hover {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 650px) {
+  .pedido-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .pedidos-summary {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+.pedidos-calendar {
+  margin: 28px 0;
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(198, 196, 159, 0.35);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.pedidos-calendar label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.pedidos-calendar input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(198, 196, 159, 0.8);
+  background: var(--white);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--dark);
+}
+
+.pedidos-calendar input:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--secondary);
+}
+
+.pedidos-calendar p {
+  margin-top: 12px;
+  color: var(--grey);
+  font-size: 0.95rem;
+}
+
+.pedidos-whatsapp.disabled {
+  background: var(--grey);
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.pedidos-whatsapp.disabled:hover {
+  transform: none;
+}
+.pedido-info {
+  flex: 1;
+}
+
+.pedido-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pedido-qty-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--dark);
+  font-size: 1.2rem;
+  font-weight: 800;
+  transition: var(--transition);
+}
+
+.pedido-qty-btn:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+.pedido-cantidad {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 800;
+}
+
+.pedido-remove {
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(133, 131, 131, 0.45);
+  color: var(--grey);
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.pedido-remove:hover {
+  background: rgba(133, 131, 131, 0.12);
+  color: var(--dark);
+}
+
+.pedidos-clear {
+  margin-bottom: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(198, 196, 159, 0.8);
+  color: var(--dark);
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.pedidos-clear:hover {
+  background: var(--primary);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+  .pedido-controls {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .pedido-remove {
+    width: 100%;
+  }
+}

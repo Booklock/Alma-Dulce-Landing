@@ -5,7 +5,6 @@ import Hero from "./components/Hero.jsx";
 import QuizAntojo from "./components/QuizAntojo.jsx";
 import Catalogo from "./components/Catalogo.jsx";
 import Pedidos from "./components/Pedidos.jsx";
-import Promociones from "./components/Promociones.jsx";
 import Contacto from "./components/Contacto.jsx";
 import Footer from "./components/Footer.jsx";
 
@@ -16,16 +15,36 @@ function App() {
     const productoExiste = carrito.find((item) => item.id === producto.id);
 
     if (productoExiste) {
-      const carritoActualizado = carrito.map((item) =>
-        item.id === producto.id
-          ? { ...item, cantidad: item.cantidad + 1 }
-          : item
+      setCarrito(
+        carrito.map((item) =>
+          item.id === producto.id
+            ? { ...item, cantidad: item.cantidad + 1 }
+            : item
+        )
       );
-
-      setCarrito(carritoActualizado);
     } else {
       setCarrito([...carrito, { ...producto, cantidad: 1 }]);
     }
+  };
+
+  const disminuirCantidad = (productoId) => {
+    setCarrito(
+      carrito
+        .map((item) =>
+          item.id === productoId
+            ? { ...item, cantidad: item.cantidad - 1 }
+            : item
+        )
+        .filter((item) => item.cantidad > 0)
+    );
+  };
+
+  const eliminarDelCarrito = (productoId) => {
+    setCarrito(carrito.filter((item) => item.id !== productoId));
+  };
+
+  const vaciarCarrito = () => {
+    setCarrito([]);
   };
 
   return (
@@ -34,10 +53,19 @@ function App() {
 
       <main>
         <Hero />
+
         <QuizAntojo agregarAlCarrito={agregarAlCarrito} />
+
         <Catalogo agregarAlCarrito={agregarAlCarrito} />
-        <Pedidos />
-        <Promociones />
+
+        <Pedidos
+          carrito={carrito}
+          agregarAlCarrito={agregarAlCarrito}
+          disminuirCantidad={disminuirCantidad}
+          eliminarDelCarrito={eliminarDelCarrito}
+          vaciarCarrito={vaciarCarrito}
+        />
+
         <Contacto />
       </main>
 

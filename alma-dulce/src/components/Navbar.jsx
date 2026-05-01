@@ -16,7 +16,6 @@ function Navbar({ carrito = [] }) {
           <a href="#quiz">Antojo ideal</a>
           <a href="#catalogo">Catálogo</a>
           <a href="#pedidos">Pedidos</a>
-          <a href="#promociones">Promociones</a>
           <a href="#contacto">Contacto</a>
         </nav>
       </div>
